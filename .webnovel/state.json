@@ -1,195 +1,792 @@
 {
-  "project_info": {
-    "title": "我在都市修仙，系统却让我当网红",
-    "genre": "都市异能+系统流",
-    "created_at": "2026-03-03",
-    "target_words": 500000,
-    "target_chapters": 200,
-    "golden_finger_name": "修仙网红系统",
-    "golden_finger_type": "",
-    "golden_finger_style": "",
-    "core_selling_points": "修仙直播,打脸爽文,都市奇遇,系统任务",
-    "protagonist_structure": "",
-    "heroine_config": "",
-    "heroine_names": "",
-    "heroine_role": "",
-    "co_protagonists": "",
-    "co_protagonist_roles": "",
-    "antagonist_tiers": "",
-    "world_scale": "",
-    "factions": "",
-    "power_system_type": "",
-    "social_class": "",
-    "resource_distribution": "",
-    "gf_visibility": "",
-    "gf_irreversible_cost": "",
-    "target_reader": "",
-    "platform": "",
-    "currency_system": "",
-    "currency_exchange": "",
-    "sect_hierarchy": "",
-    "cultivation_chain": "",
-    "cultivation_subtiers": ""
+ "project_info": {
+  "title": "我在都市修仙，系统却让我当网红",
+  "genre": "都市异能+系统流",
+  "created_at": "2026-03-03",
+  "target_words": 500000,
+  "target_chapters": 200,
+  "golden_finger_name": "修仙网红系统",
+  "golden_finger_type": "",
+  "golden_finger_style": "",
+  "core_selling_points": "修仙直播,打脸爽文,都市奇遇,系统任务",
+  "protagonist_structure": "",
+  "heroine_config": "",
+  "heroine_names": "",
+  "heroine_role": "",
+  "co_protagonists": "",
+  "co_protagonist_roles": "",
+  "antagonist_tiers": "",
+  "world_scale": "",
+  "factions": "",
+  "power_system_type": "",
+  "social_class": "",
+  "resource_distribution": "",
+  "gf_visibility": "",
+  "gf_irreversible_cost": "",
+  "target_reader": "",
+  "platform": "",
+  "currency_system": "",
+  "currency_exchange": "",
+  "sect_hierarchy": "",
+  "cultivation_chain": "",
+  "cultivation_subtiers": ""
+ },
+ "progress": {
+  "current_chapter": 33,
+  "total_words": 86686,
+  "last_updated": "2026-12-03 08:55:00",
+  "volumes_completed": [],
+  "current_volume": 1,
+  "volumes_planned": [
+   {
+    "volume": 1,
+    "name": "直播修仙初体验",
+    "chapters": "1-50",
+    "status": "in_progress",
+    "target_realm": "筑基期",
+    "chapters_written": 33,
+    "words_written": 86686
+   }
+  ]
+ },
+ "protagonist_state": {
+  "name": "林风",
+  "age": 22,
+  "occupation": "失业程序员（前）/修仙主播（新手）",
+  "power": {
+   "realm": "炼气期",
+   "layer": 3,
+   "bottleneck": "炼气期三层巅峰（准备突破四层）",
+   "progress": 0.8
   },
-  "progress": {
-    "current_chapter": 1,
-    "total_words": 3287,
-    "last_updated": "2026-03-03 01:06:24",
-    "volumes_completed": [],
-    "current_volume": 1,
-    "volumes_planned": [
-      {
-        "volume": 1,
-        "name": "直播修仙初体验",
-        "chapters": "1-50",
-        "status": "in_progress",
-        "target_realm": "炼气期三层",
-        "chapters_written": 1,
-        "words_written": 3287
-      }
-    ]
+  "location": {
+   "current": "专家公寓、协会、网络空间",
+   "last_chapter": 33
   },
-  "protagonist_state": {
-    "name": "林风",
-    "age": 22,
-    "occupation": "失业程序员（前）/修仙主播（新手）",
-    "power": {
-      "realm": "凡人",
-      "layer": 0,
-      "bottleneck": "未入门",
-      "progress": 0.5
-    },
-    "location": {
-      "current": "出租屋",
-      "last_chapter": 1
-    },
-    "golden_finger": {
-      "name": "修仙网红系统",
-      "level": 1,
-      "cooldown": 0,
-      "skills": ["基础吐纳法（学习中）"],
-      "daily_quota": "直播2小时",
-      "weekly_task": "未开始",
-      "current_task": "初次修炼直播",
-      "task_progress": "35分钟/120分钟",
-      "task_deadline": "23小时25分钟"
-    },
-    "financial": {
-      "bank_balance": 327.15,
-      "credit_card_debt": 2846.73,
-      "rent_due": "7天后",
-      "income_today": 0
-    },
-    "social": {
-      "fans": 5,
-      "viewers": 5,
-      "popularity": 3,
-      "donations": 0
-    },
-    "attributes": {
-      "rationality": 8,
-      "social_anxiety": 7,
-      "adaptability": 6,
-      "persistence": 9,
-      "desperation": 10
-    }
+  "golden_finger": {
+   "name": "修仙网红系统",
+   "level": 4,
+   "cooldown": 0,
+   "skills": [
+    "基础吐纳法",
+    "清风咒",
+    "灵气护盾",
+    "多气流控制"
+   ],
+   "daily_quota": "直播2小时",
+   "weekly_task": "未开始",
+   "current_task": "推动变革 / 灵物观察 / 修为提升",
+   "task_progress": "30% / 60% / 40%",
+   "task_deadline": ""
   },
-  "relationships": {},
-  "disambiguation_warnings": [],
-  "disambiguation_pending": [],
-  "world_settings": {
-    "power_system": [
-      {
-        "name": "炼气期",
-        "description": "初步感知灵气，强化身体",
-        "levels": 9
-      },
-      {
-        "name": "筑基期", 
-        "description": "灵气液化，寿命200年",
-        "levels": 9
-      },
-      {
-        "name": "金丹期",
-        "description": "凝聚金丹，可御剑飞行",
-        "levels": 9
-      }
-    ],
-    "factions": [
-      {
-        "name": "修仙者协会",
-        "type": "官方组织",
-        "attitude": "中立"
-      },
-      {
-        "name": "传统修仙派",
-        "type": "保守势力", 
-        "attitude": "敌对"
-      },
-      {
-        "name": "直播平台",
-        "type": "商业组织",
-        "attitude": "合作"
-      }
-    ],
-    "locations": [
-      {
-        "name": "出租屋",
-        "type": "主角住所",
-        "description": "林风的简陋出租屋，修仙直播起点"
-      },
-      {
-        "name": "城市公园",
-        "type": "修炼场所",
-        "description": "灵气相对浓郁，适合初期修炼"
-      }
-    ]
+  "financial": {
+   "bank_balance": 3704.0,
+   "credit_card_debt": 2846.73,
+   "rent_due": "7天后",
+   "income_today": 0
   },
-  "plot_threads": {
-    "active_threads": [],
-    "foreshadowing": []
+  "social": {
+   "fans": 3000,
+   "viewers": 800,
+   "popularity": 5200,
+   "donations": null
   },
-  "review_checkpoints": [],
-  "chapter_meta": {
-    "1": {
-      "title": "失业的绝望",
-      "word_count": 3287,
-      "written_date": "2026-03-03",
-      "key_events": [
-        "主角失业，经济压力巨大",
-        "母亲催婚电话",
-        "银行账单催款",
-        "异常天象出现",
-        "修仙网红系统激活",
-        "接受新手任务：初次修炼直播",
-        "开始第一次直播（35分钟）",
-        "首次感知到灵气"
-      ],
-      "new_characters": [],
-      "new_locations": ["出租屋"],
-      "foreshadowing": [
-        "系统来源神秘",
-        "灵气复苏迹象"
-      ],
-      "reading_power": {
-        "hook_strength": 8,
-        "micro_payoff": 3,
-        "strand": "quest"
-      }
-    }
-  },
-  "strand_tracker": {
-    "last_quest_chapter": 1,
-    "last_fire_chapter": 0,
-    "last_constellation_chapter": 0,
-    "current_dominant": "quest",
-    "chapters_since_switch": 1,
-    "history": [
-      {
-        "chapter": 1,
-        "strand": "quest",
-        "strength": 8
-      }
-    ]
+  "attributes": {
+   "rationality": 8,
+   "social_anxiety": 7,
+   "adaptability": 6,
+   "persistence": 9,
+   "desperation": 10
   }
+ },
+ "relationships": {},
+ "disambiguation_warnings": [],
+ "disambiguation_pending": [],
+ "world_settings": {
+  "power_system": [
+   {
+    "name": "炼气期",
+    "description": "初步感知灵气，强化身体",
+    "levels": 9
+   },
+   {
+    "name": "筑基期",
+    "description": "灵气液化，寿命200年",
+    "levels": 9
+   },
+   {
+    "name": "金丹期",
+    "description": "凝聚金丹，可御剑飞行",
+    "levels": 9
+   }
+  ],
+  "factions": [
+   {
+    "name": "修仙者协会",
+    "type": "官方组织",
+    "attitude": "中立"
+   },
+   {
+    "name": "传统修仙派",
+    "type": "保守势力",
+    "attitude": "敌对"
+   },
+   {
+    "name": "直播平台",
+    "type": "商业组织",
+    "attitude": "合作"
+   }
+  ],
+  "locations": [
+   {
+    "name": "出租屋",
+    "type": "主角住所",
+    "description": "林风的简陋出租屋，修仙直播起点"
+   },
+   {
+    "name": "城市公园",
+    "type": "修炼场所",
+    "description": "灵气相对浓郁，适合初期修炼"
+   }
+  ]
+ },
+ "plot_threads": {
+  "active_threads": [
+   {
+    "id": "T1",
+    "name": "灵气复苏真相",
+    "planted_chapter": 1,
+    "target_chapter": 50,
+    "status": "active",
+    "tier": "core",
+    "notes": "第1章异常天象埋线，第21章正式展开调查"
+   },
+   {
+    "id": "T2",
+    "name": "系统来源之谜",
+    "planted_chapter": 1,
+    "target_chapter": 100,
+    "status": "active",
+    "tier": "core",
+    "notes": "系统为何绑定林风，创造者目的待揭"
+   },
+   {
+    "id": "T3",
+    "name": "传统派打压线",
+    "planted_chapter": 18,
+    "target_chapter": 50,
+    "status": "active",
+    "tier": "sub",
+    "notes": "守正长老为首，第27-32章激化，第33章意外胜利后暂缓"
+   },
+   {
+    "id": "T4",
+    "name": "突破四层的准备",
+    "planted_chapter": 33,
+    "target_chapter": 40,
+    "status": "active",
+    "tier": "sub",
+    "notes": "目标一个月内炼气期三层巅峰，冲刺四层"
+   },
+   {
+    "id": "T5",
+    "name": "金锋/铁山的后续",
+    "planted_chapter": 29,
+    "target_chapter": 45,
+    "status": "active",
+    "tier": "decoration",
+    "notes": "对决后对手态度待转变"
+   }
+  ],
+  "foreshadowing": []
+ },
+ "review_checkpoints": [],
+ "chapter_meta": {
+  "1": {
+   "title": "失业的绝望",
+   "word_count": 3122,
+   "written_date": "2026年3月3日",
+   "key_events": [
+    "主角失业，经济压力巨大",
+    "母亲催婚电话",
+    "银行账单催款",
+    "异常天象出现",
+    "修仙网红系统激活",
+    "接受新手任务：初次修炼直播",
+    "开始第一次直播（35分钟）",
+    "首次感知到灵气"
+   ],
+   "new_characters": [],
+   "new_locations": [
+    "东海市，老旧出租屋"
+   ],
+   "foreshadowing": [
+    "系统来源神秘",
+    "灵气复苏迹象"
+   ],
+   "reading_power": {
+    "hook_strength": 8,
+    "micro_payoff": 3,
+    "strand": "quest"
+   }
+  },
+  "2": {
+   "title": "修仙网红系统",
+   "word_count": 3386,
+   "written_date": "2026年3月3日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市，老旧出租屋"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "3": {
+   "title": "第一次直播（正式版）",
+   "word_count": 3491,
+   "written_date": "2026年3月4日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市，老旧出租屋"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "4": {
+   "title": "打假风波",
+   "word_count": 2762,
+   "written_date": "2026年3月4日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市，老旧出租屋"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "5": {
+   "title": "视频反击",
+   "word_count": 3050,
+   "written_date": "2026年3月4日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市，老旧出租屋"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "6": {
+   "title": "科学检测",
+   "word_count": 3457,
+   "written_date": "2026年3月5日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海大学生物医学实验室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "7": {
+   "title": "突破炼气期二层",
+   "word_count": 2796,
+   "written_date": "2026年3月6日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市，老旧出租屋"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "8": {
+   "title": "研究合作",
+   "word_count": 2691,
+   "written_date": "2026年3月6日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海大学行政楼会议室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "9": {
+   "title": "线下验证",
+   "word_count": 2581,
+   "written_date": "2026年3月7日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市人民公园，中心广场"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "10": {
+   "title": "人气里程碑",
+   "word_count": 2593,
+   "written_date": "2026年3月8日-10日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "出租屋、东海大学实验室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "11": {
+   "title": "日常直播（一）",
+   "word_count": 2156,
+   "written_date": "2026年3月11日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "出租屋、东海大学"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "12": {
+   "title": "日常直播（二）",
+   "word_count": 2327,
+   "written_date": "2026年3月12日-13日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、大学实验室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "13": {
+   "title": "日常直播（三）",
+   "word_count": 2698,
+   "written_date": "2026年3月14日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、大学实验室、公园"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "14": {
+   "title": "体验课（上）",
+   "word_count": 2927,
+   "written_date": "2026年3月15日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市人民公园，中心广场"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "15": {
+   "title": "体验课（下）",
+   "word_count": 2697,
+   "written_date": "2026年3月16日-17日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、大学实验室、线上"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "16": {
+   "title": "第一个广告",
+   "word_count": 2297,
+   "written_date": "2026年3月18日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、咖啡厅"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "17": {
+   "title": "商业直播",
+   "word_count": 2535,
+   "written_date": "2026年3月19日-21日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、动感运动公司"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "18": {
+   "title": "传统派的关注",
+   "word_count": 2813,
+   "written_date": "2026年3月22日-23日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、东海市某茶馆"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "19": {
+   "title": "老道士的考验",
+   "word_count": 2634,
+   "written_date": "2026年3月24日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "东海市郊外小山林"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "20": {
+   "title": "协会许可证",
+   "word_count": 2399,
+   "written_date": "2026年3月25日-27日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、协会办事处、直播间"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "21": {
+   "title": "灵气复苏的线索",
+   "word_count": 2509,
+   "written_date": "2026年3月28日-30日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "清心茶馆、专家公寓、大学实验室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "22": {
+   "title": "系统任务：公开突破",
+   "word_count": 2509,
+   "written_date": "2026年3月31日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、大学实验室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "23": {
+   "title": "突破准备（上）",
+   "word_count": 2550,
+   "written_date": "2026年3月31日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓直播间"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "24": {
+   "title": "突破准备（下）",
+   "word_count": 2668,
+   "written_date": "2026年4月1日-3日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、协会办事处、大学实验室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "25": {
+   "title": "首次公开突破",
+   "word_count": 2059,
+   "written_date": "2026年4月4日-6日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、大学实验室、协会办事处"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "26": {
+   "title": "突破后的变化",
+   "word_count": 2370,
+   "written_date": "2026年4月7日-10日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、大学实验室、公园"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "27": {
+   "title": "传统派的打压",
+   "word_count": 2448,
+   "written_date": "2026年4月11日-15日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、协会论坛、网络空间"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "28": {
+   "title": "危机应对",
+   "word_count": 2267,
+   "written_date": "2026年4月16日-20日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、协会训练场、网络空间"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "29": {
+   "title": "公开挑战",
+   "word_count": 2738,
+   "written_date": "2026年4月21日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "协会训练场"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "30": {
+   "title": "对决准备",
+   "word_count": 2039,
+   "written_date": "2026年4月22日-28日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、协会训练场、大学实验室"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "31": {
+   "title": "对决当日",
+   "word_count": 2439,
+   "written_date": "2026年5月1日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "协会训练场、网络直播间"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "32": {
+   "title": "激烈对决",
+   "word_count": 2686,
+   "written_date": "2026年5月2日-8日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "协会训练场、网络空间、修炼界"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  },
+  "33": {
+   "title": "意外胜利",
+   "word_count": 1992,
+   "written_date": "2026年5月9日-15日",
+   "key_events": [],
+   "new_characters": [],
+   "new_locations": [
+    "专家公寓、协会、网络空间"
+   ],
+   "foreshadowing": [],
+   "reading_power": {}
+  }
+ },
+ "strand_tracker": {
+  "last_quest_chapter": 30,
+  "last_fire_chapter": 33,
+  "last_constellation_chapter": 26,
+  "current_dominant": "fire",
+  "chapters_since_switch": 2,
+  "history": [
+   {
+    "chapter": 1,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 2,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 3,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 4,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 5,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 6,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 7,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 8,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 9,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 10,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 11,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 12,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 13,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 14,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 15,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 16,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 17,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 18,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 19,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 20,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 21,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 22,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 23,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 24,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 25,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 26,
+    "strand": "constellation",
+    "strength": 6
+   },
+   {
+    "chapter": 27,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 28,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 29,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 30,
+    "strand": "quest",
+    "strength": 6
+   },
+   {
+    "chapter": 31,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 32,
+    "strand": "fire",
+    "strength": 7
+   },
+   {
+    "chapter": 33,
+    "strand": "fire",
+    "strength": 7
+   }
+  ]
+ }
 }
