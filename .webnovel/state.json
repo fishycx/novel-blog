@@ -32,9 +32,9 @@
   "cultivation_subtiers": ""
  },
  "progress": {
-  "current_chapter": 33,
-  "total_words": 86654,
-  "last_updated": "2026-12-03 08:55:00",
+  "current_chapter": 34,
+  "total_words": 90167,
+  "last_updated": "2026-12-03 14:35:00",
   "volumes_completed": [],
   "current_volume": 1,
   "volumes_planned": [
@@ -44,8 +44,8 @@
     "chapters": "1-50",
     "status": "in_progress",
     "target_realm": "筑基期",
-    "chapters_written": 33,
-    "words_written": 86654
+    "chapters_written": 34,
+    "words_written": 90167
    }
   ]
  },
@@ -60,7 +60,7 @@
    "progress": 0.8
   },
   "location": {
-   "current": "专家公寓、协会、网络空间",
+   "current": "专家公寓、协会东海市分部、直播间",
    "last_chapter": 33
   },
   "golden_finger": {
@@ -71,12 +71,13 @@
     "基础吐纳法",
     "清风咒",
     "灵气护盾",
-    "多气流控制"
+    "多气流控制",
+    "数据分析模块"
    ],
    "daily_quota": "直播2小时",
    "weekly_task": "未开始",
    "current_task": "推动变革 / 灵物观察 / 修为提升",
-   "task_progress": "30% / 60% / 40%",
+   "task_progress": "36% / 60% / 45%",
    "task_deadline": ""
   },
   "financial": {
@@ -86,9 +87,9 @@
    "income_today": 0
   },
   "social": {
-   "fans": 3000,
+   "fans": 21300,
    "viewers": 800,
-   "popularity": 5200,
+   "popularity": 8600,
    "donations": null
   },
   "attributes": {
