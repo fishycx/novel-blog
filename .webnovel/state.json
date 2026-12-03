@@ -33,7 +33,7 @@
  },
  "progress": {
   "current_chapter": 33,
-  "total_words": 86686,
+  "total_words": 86654,
   "last_updated": "2026-12-03 08:55:00",
   "volumes_completed": [],
   "current_volume": 1,
@@ -45,7 +45,7 @@
     "status": "in_progress",
     "target_realm": "筑基期",
     "chapters_written": 33,
-    "words_written": 86686
+    "words_written": 86654
    }
   ]
  },
@@ -269,7 +269,7 @@
   "5": {
    "title": "视频反击",
    "word_count": 3050,
-   "written_date": "2026年3月4日",
+   "written_date": "2026年3月5日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -280,7 +280,7 @@
   },
   "6": {
    "title": "科学检测",
-   "word_count": 3457,
+   "word_count": 3431,
    "written_date": "2026年3月5日",
    "key_events": [],
    "new_characters": [],
@@ -292,7 +292,7 @@
   },
   "7": {
    "title": "突破炼气期二层",
-   "word_count": 2796,
+   "word_count": 2794,
    "written_date": "2026年3月6日",
    "key_events": [],
    "new_characters": [],
@@ -304,7 +304,7 @@
   },
   "8": {
    "title": "研究合作",
-   "word_count": 2691,
+   "word_count": 2687,
    "written_date": "2026年3月6日",
    "key_events": [],
    "new_characters": [],
@@ -485,7 +485,7 @@
   "23": {
    "title": "突破准备（上）",
    "word_count": 2550,
-   "written_date": "2026年3月31日",
+   "written_date": "2026年4月4日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -497,7 +497,7 @@
   "24": {
    "title": "突破准备（下）",
    "word_count": 2668,
-   "written_date": "2026年4月1日-3日",
+   "written_date": "2026年4月5日-11日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -509,7 +509,7 @@
   "25": {
    "title": "首次公开突破",
    "word_count": 2059,
-   "written_date": "2026年4月4日-6日",
+   "written_date": "2026年4月12日-17日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -521,7 +521,7 @@
   "26": {
    "title": "突破后的变化",
    "word_count": 2370,
-   "written_date": "2026年4月7日-10日",
+   "written_date": "2026年4月18日-22日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -533,7 +533,7 @@
   "27": {
    "title": "传统派的打压",
    "word_count": 2448,
-   "written_date": "2026年4月11日-15日",
+   "written_date": "2026年4月23日-27日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -545,7 +545,7 @@
   "28": {
    "title": "危机应对",
    "word_count": 2267,
-   "written_date": "2026年4月16日-20日",
+   "written_date": "2026年4月28日-5月2日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -557,7 +557,7 @@
   "29": {
    "title": "公开挑战",
    "word_count": 2738,
-   "written_date": "2026年4月21日",
+   "written_date": "2026年5月3日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -569,7 +569,7 @@
   "30": {
    "title": "对决准备",
    "word_count": 2039,
-   "written_date": "2026年4月22日-28日",
+   "written_date": "2026年5月4日-10日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -581,7 +581,7 @@
   "31": {
    "title": "对决当日",
    "word_count": 2439,
-   "written_date": "2026年5月1日",
+   "written_date": "2026年5月11日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -593,7 +593,7 @@
   "32": {
    "title": "激烈对决",
    "word_count": 2686,
-   "written_date": "2026年5月2日-8日",
+   "written_date": "2026年5月12日-18日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
@@ -605,7 +605,7 @@
   "33": {
    "title": "意外胜利",
    "word_count": 1992,
-   "written_date": "2026年5月9日-15日",
+   "written_date": "2026年5月19日-25日",
    "key_events": [],
    "new_characters": [],
    "new_locations": [
