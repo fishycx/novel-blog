@@ -84,7 +84,7 @@ novel-blog/
 - **章节字数**：回正至 2,600-2,800 字/章
 
 ## 🌐 在线阅读
-- GitHub Pages：待部署
+- 在线阅读：https://novel.fishycx.top/
 - 原始Markdown文件：可直接在GitHub查看
 
 ## 📄 许可证
