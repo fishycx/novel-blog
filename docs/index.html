@@ -58,6 +58,9 @@
   .chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding-bottom:20px}
   .chapter{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;transition:.16s ease}
   .chapter:hover{transform:translateY(-1px);border-color:#c6b8a3;box-shadow:0 8px 20px rgba(40,40,30,.05)}
+  .chapter{position:relative;overflow:hidden}
+  .chapter-progress{position:absolute;left:0;bottom:0;width:100%;height:2px;background:#e9f0e9}
+  .chapter-progress i{display:block;height:100%;background:var(--green)}
   .chapter .num{font:700 9px/1 var(--mono);color:var(--green);background:#e4efe6;border-radius:5px;padding:4px 5px;min-width:28px;text-align:center}
   .chapter .name{font-size:11.5px;line-height:1.5;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .chapter .chars{margin-left:auto;font:8px/1.4 var(--mono);color:var(--dim);white-space:nowrap}
@@ -74,7 +77,7 @@
       <div class="mark">AIGC</div>
       <div><b>AIGC · NOVEL</b><small>AI-ASSISTED FICTION</small></div>
     </a>
-    <nav><a href="https://fishycx.top/">← 回到首页</a><a href="read.html?ch=1">开始阅读</a></nav>
+    <nav><a href="https://fishycx.top/">← 回到首页</a><a href="shelf.html">书架</a><a href="settings.html">设定</a><a href="search.html">搜索</a><a href="read.html?ch=1">开始阅读</a></nav>
   </header>
 
   <section class="hero">
@@ -106,7 +109,7 @@
 
   <div class="section-head">
     <h2>目录</h2>
-    <p>第一卷 · 共 <span id="tocCount">41</span> 章</p>
+    <p>第一卷 · 共 <span id="tocCount">41</span> 章 · 已读 <span id="readCount">0</span> / <span id="tocCount2">41</span></p>
   </div>
   <div class="chapter-grid" id="chapters"></div>
 
@@ -122,11 +125,20 @@
     document.getElementById("chapterCount").textContent = chapters.length;
     document.getElementById("tocCount").textContent = chapters.length;
     document.getElementById("charCount").textContent = "约 " + (book.totalChars / 10000).toFixed(1) + " 万";
-    grid.innerHTML = chapters.map((c) => `<a class="chapter" href="read.html?ch=${c.id}">
+    let progress = {};
+    try { progress = JSON.parse(localStorage.getItem("novel.progress.v1") || "{}") || {}; } catch (e) {}
+    const readCount = chapters.filter((c) => progress[c.id] && (progress[c.id].finished || progress[c.id].percent >= 0.98)).length;
+    document.getElementById("readCount").textContent = readCount;
+    document.getElementById("tocCount2").textContent = chapters.length;
+    grid.innerHTML = chapters.map((c) => {
+      const pct = progress[c.id] ? Math.min(100, Math.round((progress[c.id].percent || 0) * 100)) : 0;
+      return `<a class="chapter" href="read.html?ch=${c.id}">
       <span class="num">${String(c.id).padStart(2, "0")}</span>
       <span class="name">${c.title.replace(/^第\d+章\s*/, "")}</span>
       <span class="chars">${c.chars} 字</span>
-    </a>`).join("");
+      <span class="chapter-progress"><i style="width:${pct}%"></i></span>
+    </a>`;
+    }).join("");
     try {
       const saved = JSON.parse(localStorage.getItem("novel.read.v1") || "{}");
       if (saved && saved.chapter && chapters.some((c) => c.id === saved.chapter)) {

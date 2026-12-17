@@ -44,6 +44,18 @@
   article hr.scene-break{border:0;text-align:center;margin:2em auto;width:100%;color:var(--dim)}
   article hr.scene-break::after{content:"·  ·  ·";letter-spacing:1em;font-size:12px}
   article strong{font-weight:700}
+  article mark.hl-yellow{background:rgba(255,222,110,.58);color:inherit;padding:0 .05em;border-radius:2px}
+  article mark.hl-green{background:rgba(141,211,160,.55);color:inherit;padding:0 .05em;border-radius:2px}
+  article mark.hl-pink{background:rgba(242,164,183,.55);color:inherit;padding:0 .05em;border-radius:2px}
+  article mark.search-hit{background:rgba(255,195,90,.65);color:inherit;padding:0 .08em;border-radius:2px}
+  article mark.active-ann{box-shadow:0 0 0 2px var(--red)}
+  .sel-toolbar{position:fixed;z-index:100;display:none;gap:4px;align-items:center;padding:6px;background:var(--ink);color:var(--bg);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.25)}
+  .sel-toolbar.show{display:flex}
+  .sel-toolbar button{border:0;background:transparent;color:var(--bg);cursor:pointer;border-radius:7px;padding:5px 7px;font-size:13px;line-height:1.3}
+  .sel-toolbar button:hover{background:rgba(255,255,255,.14)}
+  .sel-toolbar .dot{width:20px;height:20px;padding:0;border:2px solid rgba(255,255,255,.65)}
+  .sel-toolbar .dot.y{background:#ffe27a}.sel-toolbar .dot.g{background:#8dd3a0}.sel-toolbar .dot.p{background:#f2a4b7}
+  .sel-toolbar .note{font-size:10px;padding:5px 8px;border-left:1px solid rgba(255,255,255,.2);border-radius:0}
   .chapter-nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
   .chapter-nav a,.chapter-nav span{font-size:11px;color:var(--muted);max-width:48%;line-height:1.6}
   .chapter-nav a:hover{color:var(--red)}
@@ -60,12 +72,14 @@
   .toc-list a:hover{background:rgba(47,107,79,.07);color:var(--ink)}
   .toc-list a.active{background:rgba(47,107,79,.12);color:var(--green);font-weight:700}
   .toc-list .n{font:8px/1.4 var(--mono);color:var(--dim);min-width:24px}
+  .toc-list .pct{margin-left:auto;font:8px/1.4 var(--mono);color:var(--dim);white-space:nowrap}
   .overlay{position:fixed;inset:0;background:rgba(10,15,12,.35);z-index:70;opacity:0;visibility:hidden;transition:.2s ease}
   .overlay.show{opacity:1;visibility:visible}
   .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);font-size:11px;padding:8px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s ease;z-index:90}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   @media(max-width:700px){
-    .topbar{padding:8px 12px;gap:5px}.topbar .top-title{display:none}.topbar .back{font-size:10px}
+    .topbar{padding:8px 12px;gap:5px;flex-wrap:wrap}.topbar .top-title{display:none}.topbar .back{font-size:10px;margin-right:auto}
+    .topbar .actions{width:100%;margin-left:0;justify-content:flex-end}
     .icon-btn{padding:5px 6px;font-size:9px}.reader{padding:24px 18px 48px}
     h1{font-size:28px;margin-bottom:18px}article{font-size:calc(var(--fs) - 1px);line-height:1.9}
     .chapter-nav{flex-direction:column}.chapter-nav a.next{text-align:left;margin-left:0}
@@ -79,6 +93,10 @@
   <a class="back" href="./">← 书库</a>
   <span class="top-title" id="topTitle">直播修仙初体验</span>
   <div class="actions">
+    <a class="icon-btn" href="search.html">搜索</a>
+    <a class="icon-btn" href="shelf.html">书架</a>
+    <button class="icon-btn" id="bookmarkBtn" type="button">书签</button>
+    <button class="icon-btn" id="shareBtn" type="button">分享</button>
     <button class="icon-btn" id="tocBtn" type="button">目录</button>
     <button class="icon-btn" id="fontDown" type="button" aria-label="减小字号">A−</button>
     <button class="icon-btn" id="fontUp" type="button" aria-label="增大字号">A+</button>
@@ -91,16 +109,23 @@
   <h1 id="chapterTitle">直播修仙初体验</h1>
   <article id="content"></article>
   <nav class="chapter-nav" id="chapterNav" aria-label="章节导航"></nav>
-  <div class="end-note"><b>阅读提示：</b>本作品由 AI 辅助创作，内容为虚构。阅读进度和设置保存在当前浏览器；换设备不会同步。按 ← / → 可以切换章节。</div>
+  <div class="end-note"><b>阅读提示：</b>本作品由 AI 辅助创作，内容为虚构。阅读进度、书签、划线和设置保存在当前浏览器；换设备不会同步。按 ← / → 可以切换章节。<a href="settings.html" style="color:var(--red)">角色与设定 →</a></div>
 </main>
 
 <aside class="toc" id="toc" aria-label="目录">
   <div class="toc-head"><b>目录</b><button class="icon-btn" id="tocClose" type="button">关闭</button></div>
   <div class="toc-list" id="tocList"></div>
 </aside>
+<div class="sel-toolbar" id="selToolbar" aria-label="划线工具">
+  <button class="dot y" type="button" data-color="yellow" aria-label="黄色划线"></button>
+  <button class="dot g" type="button" data-color="green" aria-label="绿色划线"></button>
+  <button class="dot p" type="button" data-color="pink" aria-label="粉色划线"></button>
+  <button class="note" type="button" id="noteSelection">笔记 / 评论</button>
+</div>
 <div class="overlay" id="overlay"></div>
 <div class="toast" id="toast"></div>
 
+<script src="qrcode.js" defer></script>
 <script src="reader.js" defer></script>
 </body>
 </html>

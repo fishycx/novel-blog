@@ -109,12 +109,16 @@ def build_chapter(path):
     number = int(m.group(1)) if m else 0
     short = title.split(" ", 1)[1] if " " in title else title
     cjk = len(re.findall(r"[\u4e00-\u9fff]", body_text))
+    body_html = parse_paragraphs(body_text.splitlines())
+    plain = html.unescape(re.sub(r"<[^>]+>", "", body_html))
+    plain = re.sub(r"\s+", " ", plain).strip()
     return {
         "id": number,
         "title": title,
         "shortTitle": short,
         "chars": cjk,
-        "html": parse_paragraphs(body_text.splitlines()),
+        "html": body_html,
+        "text": plain,
     }
 
 

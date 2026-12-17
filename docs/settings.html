@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7f1e6" />
+<title>角色与设定 · 直播修仙初体验</title>
+<style>
+  :root{--paper:#f7f1e6;--ink:#1b2622;--muted:#6d756e;--dim:#9a9588;--line:#ded4c4;--card:#fffdf8;--green:#2f6b4f;--red:#a8452d;--gold:#d1a04a;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;--serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;--mono:"SF Mono",Menlo,monospace}
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font-family:var(--font);line-height:1.7;background:radial-gradient(900px 500px at 8% -8%,rgba(47,107,79,.10),transparent 62%),radial-gradient(800px 500px at 100% 0%,rgba(168,69,45,.08),transparent 55%),var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--green);color:#f7f1e6;font:800 10px/1 var(--mono)}
+  .brand b{display:block;font:700 11px/1.1 var(--mono);letter-spacing:.15em}
+  .brand small{display:block;margin-top:3px;font-size:8px;color:var(--dim);letter-spacing:.1em}
+  nav{display:flex;gap:7px;flex-wrap:wrap}
+  nav a{font-size:10px;color:var(--muted);border:1px solid var(--line);background:rgba(255,253,248,.65);border-radius:999px;padding:6px 10px}
+  nav a:hover{color:var(--ink);border-color:#c7bdab}
+  .hero{padding:32px 0 20px}
+  .hero .eyebrow{font:9px/1.4 var(--mono);letter-spacing:.15em;color:var(--red)}
+  h1{font-family:var(--serif);font-size:clamp(32px,5vw,46px);letter-spacing:.02em;margin:10px 0 7px}
+  .hero p{margin:0;color:var(--muted);font-size:12px;max-width:640px;line-height:1.85}
+  .spoiler{margin:0 0 20px;padding:10px 12px;border:1px dashed #d8c6aa;background:#fbf2e2;border-radius:10px;color:#755c36;font-size:9.5px;line-height:1.8}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
+  .section-head h2{font-family:var(--serif);font-size:24px;letter-spacing:.02em;margin:0}
+  .section-head a{font:9px/1.4 var(--mono);color:var(--green)}
+  .characters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .character{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 15px;position:relative;overflow:hidden}
+  .character::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red)}
+  .character .role{font:8px/1.4 var(--mono);letter-spacing:.1em;color:var(--red)}
+  .character h3{font-family:var(--serif);font-size:22px;margin:4px 0 2px}
+  .character .sub{font-size:10px;color:var(--dim);margin:0 0 8px}
+  .character .tagrow{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px}
+  .character .tagrow span{font-size:8.5px;color:var(--green);background:#e8f0e8;border-radius:999px;padding:3px 7px}
+  .character dl{margin:0;display:grid;grid-template-columns:50px 1fr;gap:3px 8px;font-size:10px;line-height:1.65}
+  .character dt{color:var(--dim);font-family:var(--mono);font-size:8px}
+  .character dd{margin:0;color:#4f5a53}
+  .setting-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .setting{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px}
+  .setting .k{font:8px/1.4 var(--mono);letter-spacing:.1em;color:var(--gold)}
+  .setting h3{font-family:var(--serif);font-size:20px;margin:5px 0 4px}
+  .setting p{margin:0 0 6px;font-size:11px;color:#4f5a53;line-height:1.75}
+  .setting ul{margin:6px 0 0;padding-left:17px;font-size:10.5px;color:var(--muted);line-height:1.75}
+  .setting a{color:var(--green);font-size:9px}
+  .note{margin:18px 0 26px;padding:11px 13px;border:1px dashed #d8c6aa;background:#fbf2e2;border-radius:10px;color:#755c36;font-size:9.5px;line-height:1.8}
+  footer{border-top:1px solid var(--line);padding:14px 0 28px;color:var(--dim);font-size:9px;line-height:1.8}
+  @media(max-width:760px){.wrap{padding:0 14px}.characters,.setting-grid{grid-template-columns:1fr}header nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><div class="mark">AIGC</div><div><b>AIGC · WORLDBOOK</b><small>角色与设定</small></div></a>
+    <nav><a href="./">书库</a><a href="read.html?ch=1">开始阅读</a><a href="shelf.html">书架</a><a href="search.html">搜索</a><a href="https://fishycx.top/">首页</a></nav>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">CHARACTERS & WORLDBOOK</span>
+    <h1>角色与设定</h1>
+    <p>《直播修仙初体验》的角色卡、世界观、力量体系和金手指设定。完整原始设定保存在 GitHub 仓库的 <code>设定集/</code> 目录。</p>
+  </section>
+  <div class="spoiler"><b>含设定剧透：</b>如果你还没读到一定章节，建议先读正文再来看设定。</div>
+
+  <div class="section-head"><h2>角色卡</h2><a href="https://github.com/fishycx/novel-blog/tree/main/%E8%AE%BE%E5%AE%9A%E9%9B%86" target="_blank" rel="noopener">原始设定集 ↗</a></div>
+  <div class="characters">
+    <div class="character">
+      <span class="role">PROTAGONIST</span>
+      <h3>林风</h3>
+      <p class="sub">22 岁 · 失业程序员 · 修仙网红系统绑定者</p>
+      <div class="tagrow"><span>务实程序员</span><span>被迫修仙</span><span>网红逆袭</span></div>
+      <dl>
+        <dt>目标</dt><dd>先赚钱活下来，再成为知名修仙网红，最后找到真正属于自己的“道”。</dd>
+        <dt>性格</dt><dd>理性、务实，程序员的科学思维；不擅长表达情感，有点社恐。</dd>
+        <dt>缺陷</dt><dd>过于理性，修仙知识为零；系统有强制任务。</dd>
+        <dt>关系</dt><dd>张伟是第一个粉丝/室友；老道士是前辈与引路人；王少是前期对手。</dd>
+      </dl>
+    </div>
+
+    <div class="character">
+      <span class="role">ALLY · FIRST FAN</span>
+      <h3>张伟</h3>
+      <p class="sub">大学室友 · 林风的第一个粉丝 · 技术/宣传支援</p>
+      <div class="tagrow"><span>铁粉</span><span>室友</span><span>后勤</span></div>
+      <dl>
+        <dt>定位</dt><dd>林风最早的观众之一，帮忙宣传和直播，是“普通人阵营”的支撑。</dd>
+        <dt>作用</dt><dd>在主角被质疑、缺流量时提供现实帮助；也是读者代入普通人的视角。</dd>
+        <dt>看点</dt><dd>从“看室友整活”到真正相信林风，友情线和直播线一起成长。</dd>
+      </dl>
+    </div>
+
+    <div class="character">
+      <span class="role">MENTOR · ASSOCIATION</span>
+      <h3>老道士</h3>
+      <p class="sub">修仙者协会调查员 · 传统修仙前辈</p>
+      <div class="tagrow"><span>老练</span><span>调查</span><span>引路人</span></div>
+      <dl>
+        <dt>定位</dt><dd>最早注意到林风的传统修仙者之一；先考验，后指点。</dd>
+        <dt>作用</dt><dd>带来“灵气复苏”的关键线索，帮林风补传统修仙的底层知识。</dd>
+        <dt>看点</dt><dd>从怀疑直播修仙，到承认“新方法”也有可取之处。</dd>
+      </dl>
+    </div>
+
+    <div class="character">
+      <span class="role">RIVAL · EARLY ARC</span>
+      <h3>王少</h3>
+      <p class="sub">同城富二代 · 前期反派 · 传统派资源代表</p>
+      <div class="tagrow"><span>富二代</span><span>看不起普通人</span><span>打脸对象</span></div>
+      <dl>
+        <dt>定位</dt><dd>前期制造冲突和打脸爽点的对手，代表“钱和资源可以压人”的旧规则。</dd>
+        <dt>作用</dt><dd>逼林风公开突破、参加对决，让“直播修仙”被更多人看见。</dd>
+        <dt>看点</dt><dd>不是最终 BOSS，而是主角从“求生”走向“立住”的第一道门。</dd>
+      </dl>
+    </div>
+
+    <div class="character">
+      <span class="role">TO BE DEVELOPED</span>
+      <h3>女主</h3>
+      <p class="sub">角色卡尚未填写</p>
+      <div class="tagrow"><span>待定</span><span>待补完</span></div>
+      <dl><dt>状态</dt><dd>仓库里的 <code>女主卡.md</code> 目前是空模板；等正文推进后再定人设与关系线。</dd></dl>
+    </div>
+
+    <div class="character">
+      <span class="role">TO BE DEVELOPED</span>
+      <h3>反派体系</h3>
+      <p class="sub">小 / 中 / 大反派分层待补完</p>
+      <div class="tagrow"><span>分级待定</span><span>传统派</span></div>
+      <dl><dt>状态</dt><dd>目前明确的是王少（前期）与保守派压力；中后期大反派还没有写进设定卡。</dd></dl>
+    </div>
+  </div>
+
+  <div class="section-head"><h2>设定集</h2><a href="https://github.com/fishycx/novel-blog/blob/main/%E8%AE%BE%E5%AE%9A%E9%9B%86/%E4%B8%96%E7%95%8C%E8%A7%82.md" target="_blank" rel="noopener">查看全文 ↗</a></div>
+  <div class="setting-grid">
+    <div class="setting">
+      <span class="k">WORLD</span>
+      <h3>世界观</h3>
+      <p><b>2026 年，灵气悄然复苏的现代都市。</b>修仙与科技碰撞，传统与创新对立。</p>
+      <ul>
+        <li>主题材：都市修仙</li>
+        <li>副题材：系统流、直播网红</li>
+        <li>核心冲突：隐秘修炼 vs 公开直播</li>
+        <li>势力：修仙者协会、传统世家、直播平台联盟、科技修仙研究所</li>
+      </ul>
+    </div>
+
+    <div class="setting">
+      <span class="k">POWER SYSTEM</span>
+      <h3>力量体系</h3>
+      <p><b>灵气即流量，修为即人气。</b>传统修仙和直播修仙双轨并行。</p>
+      <ul>
+        <li>境界链：炼气 → 筑基 → 金丹 → 元婴 → 化神 → 炼虚 → 合体 → 大乘 → 渡劫</li>
+        <li>小境界：初期 → 中期 → 后期 → 巅峰</li>
+        <li>资源：天地灵气、人气值、信仰之力</li>
+        <li>代价：公开修炼，接受监督；人气越高，责任越大</li>
+      </ul>
+    </div>
+
+    <div class="setting">
+      <span class="k">GOLDEN FINGER</span>
+      <h3>修仙网红系统</h3>
+      <p><b>强制任务 + 直播互动型系统面板。</b>只有林风可见，界面像直播后台。</p>
+      <ul>
+        <li>任务系统：直播 / 短视频任务</li>
+        <li>人气兑换：修为、功法、丹药</li>
+        <li>弹幕互动：福袋、挑战、特殊事件</li>
+        <li>数据分析：优化直播与修炼效果</li>
+        <li>限制：必须直播修炼，不能私下偷偷练</li>
+      </ul>
+    </div>
+
+    <div class="setting">
+      <span class="k">GENRE FUSION</span>
+      <h3>复合题材融合</h3>
+      <p><b>都市修仙 70% + 系统流 / 直播网红 30%。</b></p>
+      <ul>
+        <li>共同冲突：传统 vs 创新，隐秘 vs 公开</li>
+        <li>爽点：用现代方式破解修仙难题，打脸保守派</li>
+        <li>规则隔离：传统“心境感悟”不能靠刷人气跳过</li>
+        <li>直播内容遵守现实法律和平台规则</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="note"><b>关于 AIGC：</b>本作品由 AI 辅助创作，人物、设定和情节均为虚构。角色卡与设定集会随正文推进继续更新。</div>
+  <footer>《直播修仙初体验》 · AIGC 小说阅读器 · 原始设定见 <a href="https://github.com/fishycx/novel-blog" target="_blank" rel="noopener" style="color:#2f6b4f">novel-blog</a> 仓库。</footer>
+</div>
+</body>
+</html>
