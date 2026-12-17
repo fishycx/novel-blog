@@ -321,7 +321,8 @@
     wrapText(ctx, (current.text || "").slice(0, 120) + "…", 82, 760, 820, 54, 4);
     // QR
     ctx.fillStyle = "#fff";
-    ctx.beginPath(); ctx.roundRect(760, 1080, 240, 240, 18); ctx.fill();
+    if (ctx.roundRect) { ctx.beginPath(); ctx.roundRect(760, 1080, 240, 240, 18); ctx.fill(); }
+    else { ctx.fillRect(760, 1080, 240, 240); }
     const url = `https://novel.fishycx.top/read.html?ch=${current.id}`;
     ctx.fillStyle = "#e8c88f";
     ctx.font = '500 25px "SF Mono", Menlo, monospace';
