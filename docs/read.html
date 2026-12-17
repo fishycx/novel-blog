@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7f1e6" />
+<title>阅读 · 直播修仙初体验</title>
+<style>
+  html{
+    --bg:#f7f1e6;--ink:#1b2622;--muted:#69746d;--dim:#9a9588;--line:#ded4c4;
+    --panel:rgba(255,253,248,.86);--green:#2f6b4f;--red:#a8452d;--gold:#c89b4a;
+    --fs:18px;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --serif:"Songti SC","Noto Serif SC","STSong","SimSun",serif;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  html[data-theme="sepia"]{--bg:#f1e5cf;--ink:#2b241b;--muted:#77674f;--dim:#a8967a;--line:#ddcbb0;--panel:rgba(250,242,226,.9);--green:#396850;--red:#9c452e}
+  html[data-theme="dark"]{--bg:#121815;--ink:#e6dfd0;--muted:#a5b0a7;--dim:#69756d;--line:#2b3731;--panel:rgba(18,24,21,.92);--green:#8bc7a3;--red:#e18a6a;--gold:#d8b56e}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.7;-webkit-font-smoothing:antialiased;transition:background .25s ease,color .25s ease}
+  a{color:inherit;text-decoration:none}
+  .progress{position:fixed;left:0;top:0;width:100%;height:2px;background:transparent;z-index:60}
+  .progress i{display:block;height:100%;width:0;background:var(--red);transition:width .1s linear}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;padding:10px 18px;background:var(--panel);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar .back{font-size:11px;color:var(--muted);white-space:nowrap}
+  .topbar .back:hover{color:var(--ink)}
+  .topbar .top-title{margin:0 auto;font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:42vw}
+  .actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-left:auto}
+  .icon-btn{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:7px;padding:5px 8px;font:10px/1.4 var(--font);cursor:pointer;white-space:nowrap}
+  .icon-btn:hover{color:var(--ink);border-color:var(--green)}
+  .icon-btn.active{color:var(--green);border-color:var(--green)}
+  .reader{max-width:780px;margin:0 auto;padding:34px 22px 60px}
+  .chapter-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .chapter-kicker span{font:9px/1.4 var(--mono);letter-spacing:.06em;color:var(--dim)}
+  .aigc-pill{font:8px/1.4 var(--mono)!important;color:var(--red)!important;border:1px solid rgba(168,69,45,.3);background:rgba(168,69,45,.05);border-radius:999px;padding:3px 7px;letter-spacing:.12em!important}
+  h1{font-family:var(--serif);font-size:clamp(28px,4vw,40px);line-height:1.25;letter-spacing:.02em;margin:0 0 24px;font-weight:700}
+  article{font-family:var(--serif);font-size:var(--fs);line-height:1.95;letter-spacing:.02em}
+  article p{margin:0 0 1.1em;text-indent:2em;text-align:justify}
+  article h2,article h3{font-family:var(--font);letter-spacing:.01em;margin:1.8em 0 .7em;text-indent:0}
+  article h2{font-size:1.15em}
+  article h3{font-size:1em}
+  article blockquote{margin:1.2em 0;padding:.35em 1em;border-left:2px solid var(--red);color:var(--muted);background:rgba(168,69,45,.04);text-indent:0}
+  article blockquote p{text-indent:0;margin:.35em 0}
+  article hr.scene-break{border:0;text-align:center;margin:2em auto;width:100%;color:var(--dim)}
+  article hr.scene-break::after{content:"·  ·  ·";letter-spacing:1em;font-size:12px}
+  article strong{font-weight:700}
+  .chapter-nav{display:flex;justify-content:space-between;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+  .chapter-nav a,.chapter-nav span{font-size:11px;color:var(--muted);max-width:48%;line-height:1.6}
+  .chapter-nav a:hover{color:var(--red)}
+  .chapter-nav a.next{text-align:right;margin-left:auto}
+  .end-note{margin-top:28px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px;color:var(--dim);font-size:9.5px;line-height:1.8}
+  .end-note b{color:var(--muted)}
+  /* TOC */
+  .toc{position:fixed;left:0;top:0;bottom:0;width:min(340px,88vw);background:var(--bg);border-right:1px solid var(--line);z-index:80;transform:translateX(-102%);transition:transform .22s ease;display:flex;flex-direction:column;box-shadow:12px 0 40px rgba(0,0,0,.12)}
+  .toc.open{transform:translateX(0)}
+  .toc-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+  .toc-head b{font-size:12px}
+  .toc-list{overflow:auto;padding:8px 10px 20px}
+  .toc-list a{display:flex;gap:9px;align-items:center;padding:8px 8px;border-radius:7px;font-size:11px;color:var(--muted);line-height:1.5}
+  .toc-list a:hover{background:rgba(47,107,79,.07);color:var(--ink)}
+  .toc-list a.active{background:rgba(47,107,79,.12);color:var(--green);font-weight:700}
+  .toc-list .n{font:8px/1.4 var(--mono);color:var(--dim);min-width:24px}
+  .overlay{position:fixed;inset:0;background:rgba(10,15,12,.35);z-index:70;opacity:0;visibility:hidden;transition:.2s ease}
+  .overlay.show{opacity:1;visibility:visible}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,10px);background:var(--ink);color:var(--bg);font-size:11px;padding:8px 12px;border-radius:8px;opacity:0;pointer-events:none;transition:.2s ease;z-index:90}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+  @media(max-width:700px){
+    .topbar{padding:8px 12px;gap:5px}.topbar .top-title{display:none}.topbar .back{font-size:10px}
+    .icon-btn{padding:5px 6px;font-size:9px}.reader{padding:24px 18px 48px}
+    h1{font-size:28px;margin-bottom:18px}article{font-size:calc(var(--fs) - 1px);line-height:1.9}
+    .chapter-nav{flex-direction:column}.chapter-nav a.next{text-align:left;margin-left:0}
+  }
+</style>
+</head>
+<body>
+<div class="progress"><i id="progressBar"></i></div>
+
+<header class="topbar">
+  <a class="back" href="./">← 书库</a>
+  <span class="top-title" id="topTitle">直播修仙初体验</span>
+  <div class="actions">
+    <button class="icon-btn" id="tocBtn" type="button">目录</button>
+    <button class="icon-btn" id="fontDown" type="button" aria-label="减小字号">A−</button>
+    <button class="icon-btn" id="fontUp" type="button" aria-label="增大字号">A+</button>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="切换主题">纸白</button>
+  </div>
+</header>
+
+<main class="reader">
+  <div class="chapter-kicker"><span id="chapterMeta">加载中…</span><span class="aigc-pill">AIGC</span></div>
+  <h1 id="chapterTitle">直播修仙初体验</h1>
+  <article id="content"></article>
+  <nav class="chapter-nav" id="chapterNav" aria-label="章节导航"></nav>
+  <div class="end-note"><b>阅读提示：</b>本作品由 AI 辅助创作，内容为虚构。阅读进度和设置保存在当前浏览器；换设备不会同步。按 ← / → 可以切换章节。</div>
+</main>
+
+<aside class="toc" id="toc" aria-label="目录">
+  <div class="toc-head"><b>目录</b><button class="icon-btn" id="tocClose" type="button">关闭</button></div>
+  <div class="toc-list" id="tocList"></div>
+</aside>
+<div class="overlay" id="overlay"></div>
+<div class="toast" id="toast"></div>
+
+<script src="reader.js" defer></script>
+</body>
+</html>
