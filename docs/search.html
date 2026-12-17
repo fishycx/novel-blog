@@ -101,7 +101,7 @@
     countEl.textContent = found.length ? `找到 ${found.length} 章` : "没有找到";
     if (!found.length) { resultsEl.innerHTML = '<p class="empty">没有匹配的章节，换个关键词试试。</p>'; return; }
     resultsEl.innerHTML = found.slice(0, 60).map(({ c, snippet }) => `<a class="result" href="read.html?ch=${c.id}&q=${encodeURIComponent(q)}">
-      <h3><span>第 ${c.id} 章</span>${highlight(c.title, q)}</h3>
+      <h3><span>第 ${c.id} 章</span>${highlight(c.shortTitle || c.title, q)}</h3>
       <p>${highlight(snippet, q)}</p>
     </a>`).join("");
   }

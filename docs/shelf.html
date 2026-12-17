@@ -102,7 +102,13 @@
   const titleOf = (id) => (chapters.find((c) => c.id === id) || {}).title || `第 ${id} 章`;
   const time = (t) => new Date(t).toLocaleString("zh-CN", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" });
   const done = chapters.filter((c) => progress[c.id] && (progress[c.id].finished || progress[c.id].percent >= 0.98)).length;
-  document.getElementById("bookProgress").textContent = `已读 ${done} / ${chapters.length || 41} 章`;
+  let progressText = `已完成 ${done} / ${chapters.length || 41} 章`;
+  const currentSaved = read("novel.read.v1", {}) || {};
+  if (currentSaved.chapter && progress[currentSaved.chapter] && progress[currentSaved.chapter].percent > 0) {
+    const p = Math.round((progress[currentSaved.chapter].percent || 0) * 100);
+    if (p < 98) progressText += ` · 阅读中 第 ${currentSaved.chapter} 章 ${p}%`;
+  }
+  document.getElementById("bookProgress").textContent = progressText;
   document.getElementById("bookBar").style.width = chapters.length ? (done / chapters.length * 100) + "%" : "0%";
   const saved = read("novel.read.v1", {}) || {};
   if (saved.chapter) {

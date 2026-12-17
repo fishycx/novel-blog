@@ -359,7 +359,7 @@
   }
 
   // ---------- TOC / theme / font ----------
-  function openToc() { toc.classList.add("open"); overlay.classList.add("show"); }
+  function openToc() { renderToc(); toc.classList.add("open"); overlay.classList.add("show"); }
   function closeToc() { toc.classList.remove("open"); overlay.classList.remove("show"); }
 
   async function init() {
